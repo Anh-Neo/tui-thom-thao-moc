@@ -79,7 +79,7 @@ window.SITE_CONFIG = {
       price: 0,
       isEstimatedPrice: true,
       unit: "túi",
-      image: "assets/img/sku-standard.jpg",
+      image: "assets/img/sku-standard-v2.jpg",
       imageAlt: "Túi thơm thảo mộc vải be thắt ruy-băng đỏ điểm hoa nhỏ và túi vải xám nắp gập cúc vàng",
       specs: {
         "Thành phần": "Lá chè, sả, quế, hoa hồi, than hoạt tính, hạt hút ẩm silica gel",
@@ -97,7 +97,7 @@ window.SITE_CONFIG = {
       price: 0,
       isEstimatedPrice: true,
       unit: "túi",
-      image: "assets/img/sku-window.jpg",
+      image: "assets/img/sku-window-v2.jpg",
       imageAlt: "Hai túi thơm cửa sổ lưới bố vàng và xanh rêu lộ thẻ chỉ thị độ ẩm 4 chấm xanh bên trong",
       specs: {
         "Thành phần": "Thảo mộc khô, than hoạt tính, hạt silica gel, thẻ chỉ thị độ ẩm",
@@ -115,7 +115,7 @@ window.SITE_CONFIG = {
       price: 0,
       isEstimatedPrice: true,
       unit: "combo",
-      image: "assets/img/sku-combo.jpg",
+      image: "assets/img/sku-combo-v2.jpg",
       imageAlt: "Năm mẫu túi thơm thảo mộc thực tế xếp hàng dưới nắng gồm lưới xanh, trắng kem, lưới bố, be ruy-băng đỏ và xám cúc vàng",
       specs: {
         "Quy cách": "Set túi thảo mộc phối đa dạng màu và kiểu dáng thực tế",
@@ -133,7 +133,7 @@ window.SITE_CONFIG = {
       price: 0,
       isEstimatedPrice: true,
       unit: "hộp",
-      image: "assets/img/sku-giftbox.jpg",
+      image: "assets/img/sku-giftbox-v2.jpg",
       imageAlt: "Hộp quà đen nắp gập lót giấy rơm chứa các mẫu túi thơm thực tế kèm thanh quế, hoa hồi và lá chè",
       specs: {
         "Quy cách": "Hộp quà đen cứng lót giấy rơm, nắp dán tem QR dự án",
