@@ -240,33 +240,33 @@ window.SITE_CONFIG = {
   team: [
     {
       name: "Cao Bảo Nhi",
-      role: "Trưởng nhóm · Kĩ thuật sản phẩm",
+      role: "Trưởng nhóm · Quản lí dự án, lập kế hoạch, xây dựng BMC, điều phối và thuyết trình",
       lead: true,
-      photo: "assets/img/member-1.jpg",
+      photo: "assets/img/member-1-v5.jpg",
     },
     {
       name: "Vũ Ngọc Bảo Trâm",
-      role: "Phụ trách tài chính",
+      role: "Phụ trách kỹ thuật sản phẩm",
       lead: false,
-      photo: "assets/img/member-2.jpg",
+      photo: "assets/img/member-2-v5.jpg",
     },
     {
       name: "Vũ Thị Thanh Thảo",
-      role: "Nghiên cứu pháp lí",
+      role: "Sản xuất và quảng cáo · Vệ sinh dụng cụ, phối trộn, đóng gói, kiểm tra",
       lead: false,
-      photo: "assets/img/member-3.jpg",
+      photo: "assets/img/member-3-v5.jpg",
     },
     {
       name: "Nguyễn Anh Thơ",
-      role: "Truyền thông Marketing và Phát triển SP",
+      role: "Thiết kế và truyền thông logo, mã QR",
       lead: false,
-      photo: "assets/img/member-4.jpg",
+      photo: "assets/img/member-4-v5.jpg",
     },
     {
       name: "Trần Phương Thảo",
-      role: "Truyền thông Marketing và Phát triển SP",
+      role: "Tài chính và khảo sát 200 người (HS và PH), dự toán giá vốn, điều hoà và hoàn vốn",
       lead: false,
-      photo: "assets/img/member-5.jpg",
+      photo: "assets/img/member-5-v5.jpg",
     },
   ],
 
