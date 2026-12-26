@@ -54,7 +54,30 @@
     });
   }
 
-  /* -------- 2. Mobile menu & Quick Contact FAB -------- */
+  /* -------- 2. Theme toggle, Mobile menu & Quick Contact FAB -------- */
+  const themeToggle = $("#themeToggle");
+  function syncThemeBtn(mode) {
+    if (!themeToggle) return;
+    const isDark = mode === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"
+    );
+  }
+  const initialTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", initialTheme);
+  syncThemeBtn(initialTheme);
+
+  themeToggle?.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("tth-theme", next);
+    } catch (_) {}
+    syncThemeBtn(next);
+  });
+
   const burgerBtn = $("#burgerBtn");
   const navLinks = $("#navLinks");
   if (burgerBtn && navLinks) {
