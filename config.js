@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
     name: "Túi Thơm Thảo Mộc",
     shortName: "Thảo Mộc",
     subtitle: "Hút ẩm – Khử mùi",
-    tagline: "Dự án Khởi nghiệp Xanh • 100% Tự nhiên",
+    tagline: "Dự án Khởi nghiệp Xanh • Thảo mộc tự nhiên",
     slogan: "Mang hương thơm lan toả cộng đồng",
     competition: "Cuộc thi Học sinh sinh viên với ý tưởng khởi nghiệp lần thứ IX (2026–2027)",
     stampText: "Dự án lần IX · 2026–2027",
@@ -120,7 +120,7 @@ window.SITE_CONFIG = {
       specs: {
         "Quy cách": "Set túi thảo mộc phối đa dạng màu và kiểu dáng thực tế",
         "Phù hợp": "Gia đình, ký túc xá, văn phòng nhỏ hoặc dùng thử nhiều góc phòng",
-        "Thành phần": "100% thảo mộc tự nhiên phối lớp hút ẩm – khử mùi",
+        "Thành phần": "Thảo mộc tự nhiên phối lớp hút ẩm – khử mùi an toàn",
         "Khối lượng": "Đang cập nhật theo quy cách chuẩn",
         "Ưu đãi": "Hỗ trợ báo giá tốt khi đặt số lượng nhiều qua Zalo",
       },
