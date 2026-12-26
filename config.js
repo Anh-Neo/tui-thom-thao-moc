@@ -29,7 +29,7 @@ window.SITE_CONFIG = {
     facebookName: "Túi Thảo Mộc Hút Ẩm Khử Mùi",
     hours: "Luôn sẵn sàng hỗ trợ qua Zalo và điện thoại",
     qrImage: "assets/qr.png",
-    qrCaption: "Quét mã để nhắn Zalo đặt túi nhanh",
+    qrCaption: "Quét mã truy cập website tuithomthaomoc.pages.dev",
   },
 
   /*
