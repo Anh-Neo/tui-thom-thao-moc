@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Túi Thơm Thảo Mộc – Hút ẩm, khử mùi từ thiên nhiên</title>
+  <meta name="description" content="Dự án khởi nghiệp xanh Túi Thơm Thảo Mộc Hút Ẩm – Khử Mùi: kết hợp lá chè tươi, sả, quế, hoa hồi cùng than hoạt tính và hạt hút ẩm silica gel.">
+  <meta property="og:title" content="Túi Thơm Thảo Mộc – Hút ẩm, khử mùi từ thiên nhiên">
+  <meta property="og:description" content="Dự án học sinh khởi nghiệp xanh 100% tự nhiên — Hút ẩm, khử mùi, tận hưởng hương thảo mộc dịu nhẹ.">
+  <meta property="og:image" content="assets/img/hero-main.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển tới nội dung chính</a>
+
+  <!-- ============ 1. HEADER ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="#trang-chu">
+        <img src="assets/logo.svg" alt="Biểu trưng Túi Thơm Thảo Mộc" width="42" height="42">
+        <span class="brand-wordmark">
+          <strong>TÚI THƠM THẢO MỘC</strong>
+          <span>Hút ẩm – Khử mùi</span>
+        </span>
+      </a>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#trang-chu">Trang chủ</a></li>
+          <li><a href="#cau-chuyen">Câu chuyện</a></li>
+          <li><a href="#san-pham">Sản phẩm</a></li>
+          <li><a href="#quy-trinh">Quy trình</a></li>
+          <li><a href="#khao-sat">Khảo sát</a></li>
+          <li><a href="#thu-vien">Thư viện</a></li>
+          <li><a href="#dat-hang">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#dat-hang" id="headerCartBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7Z"/>
+            <path d="M9 7a3 3 0 0 1 6 0"/>
+          </svg>
+          <span class="header-cta-label">Đặt túi ngay</span>
+          <span class="cart-badge" id="cartBadge" hidden>0</span>
+        </a>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 2. HERO ============ -->
+    <section class="hero" id="trang-chu">
+      <div class="hero-strip" aria-hidden="true"></div>
+      <svg class="hero-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M100 182V28"/>
+        <path d="M100 142C56 140 34 114 34 80c36 2 62 24 66 62Z"/>
+        <path d="M100 118c44-2 66-28 66-62-36 2-62 24-66 62Z"/>
+        <path d="M100 72C78 58 76 34 100 18c24 16 22 40 0 54Z"/>
+      </svg>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Túi Thơm<br>Thảo Mộc</h1>
+          <p class="hero-sub">Hút ẩm, khử mùi từ thiên nhiên</p>
+          <p class="hero-tagline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21c-4.5-3.2-7-6.8-7-10.5C5 6.5 8 4 12 4s7 2.5 7 6.5c0 3.7-2.5 7.3-7 10.5Z"/>
+              <path d="M12 4v17"/>
+            </svg>
+            <span data-bind="brand.tagline">Dự án Khởi nghiệp Xanh • 100% Tự nhiên</span>
+          </p>
+          <p class="lead">
+            Kết hợp lá chè tươi, sả, quế thanh và hoa hồi cùng than hoạt tính, hạt hút ẩm silica gel và thẻ chỉ thị độ ẩm — nhỏ gọn cho tủ quần áo, góc làm việc, giày dép và xe hơi.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#dat-hang">
+              Đặt túi ngay
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#san-pham">Khám phá sản phẩm</a>
+          </div>
+          <div class="hero-meta">
+            <a class="phone-chip" href="tel:0346761380" data-bind-href="tel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.19a2 2 0 0 1 2.11-.45c.84.29 1.71.5 2.61.62A2 2 0 0 1 22 16.92Z"/>
+              </svg>
+              <span data-bind="contact.phoneDisplay">0346 761 380</span>
+            </a>
+            <span class="seal-pill" data-bind="brand.stampText">Dự án lần IX · 2026–2027</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="framed-photo">
+            <img src="assets/img/hero-main.jpg" alt="Bốn túi thơm thảo mộc vải bố và vải lanh đặt trên mẹt tre cạnh lá chè tươi, sả, thanh quế, hoa hồi và than hoạt tính" width="1000" height="1000">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. VALUE CARDS ============ -->
+    <section class="band band-sage" id="gioi-thieu">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Ba giá trị làm nên túi thơm thảo mộc</h2>
+          <p class="lead">Hút ẩm · Khử mùi · Tận hưởng — hướng đến giải pháp sạch, lành tính thay thế dần các viên khử mùi hóa học trong sinh hoạt hằng ngày.</p>
+        </div>
+
+        <div class="value-grid">
+          <button class="vcard" type="button" data-lightbox-img="assets/img/real-ingredients.jpg" data-lightbox-title="Nguyên liệu địa phương chọn lọc" data-lightbox-desc="Sả tươi, lá chè xanh, thanh quế và hoa hồi kết hợp cùng than hoạt tính, hạt hút ẩm silica gel và thẻ chỉ thị độ ẩm.">
+            <div class="vcard-media">
+              <img src="assets/img/real-ingredients.jpg" alt="Bốn rổ nguyên liệu gồm sả tươi, lá chè, than hoạt tính kèm silica gel và quế hồi" loading="lazy">
+            </div>
+            <div class="vcard-body">
+              <div class="vcard-title-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20V8"/>
+                  <path d="M12 14c-4.5 0-7-2.5-7-6 3.5 0 6.2 2 7 6Z"/>
+                  <path d="M12 11c4.5 0 7-2.5 7-6-3.5 0-6.2 2-7 6Z"/>
+                </svg>
+                <h3>Nguyên liệu địa phương</h3>
+              </div>
+              <p>Tận dụng lá chè tươi, sả, quế và hoa hồi gần gũi, dễ tìm và thân thiện với người dùng.</p>
+            </div>
+          </button>
+
+          <button class="vcard" type="button" data-lightbox-img="assets/img/sku-window.jpg" data-lightbox-title="Hút ẩm và theo dõi trực quan" data-lightbox-desc="Lớp than hoạt tính và hạt silica gel bên trong giúp khử mùi, hút ẩm kèm thẻ chỉ thị đổi màu để dễ biết lúc cần phơi tái sử dụng.">
+            <div class="vcard-media">
+              <img src="assets/img/sku-window.jpg" alt="Túi thảo mộc có cửa sổ trong suốt lộ lớp than hoạt tính, hạt silica gel và thẻ chỉ thị ẩm" loading="lazy">
+            </div>
+            <div class="vcard-body">
+              <div class="vcard-title-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3.5c3.5 4.2 6.5 7.7 6.5 11.2a6.5 6.5 0 0 1-13 0c0-3.5 3-7 6.5-11.2Z"/>
+                </svg>
+                <h3>Hút ẩm · Khử mùi · Báo ẩm</h3>
+              </div>
+              <p>Than hoạt tính hỗ trợ khử mùi bí bách; thẻ chỉ thị màu giúp chủ động phơi nắng tái sinh.</p>
+            </div>
+          </button>
+
+          <button class="vcard" type="button" data-lightbox-img="assets/img/real-display-table.jpg" data-lightbox-title="Khởi nghiệp xanh từ nhà trường" data-lightbox-desc="Bao bì túi vải rút dây có thể dùng lại nhiều lần, tem mã QR dẫn trực tiếp về thông tin dự án và kênh hỗ trợ đặt hàng.">
+            <div class="vcard-media">
+              <img src="assets/img/real-display-table.jpg" alt="Bàn trưng bày các mẫu túi thơm thảo mộc thủ công kèm tem QR" loading="lazy">
+            </div>
+            <div class="vcard-body">
+              <div class="vcard-title-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 14a8 8 0 0 1 13.7-5.6L20 11"/>
+                  <path d="M20 5v6h-6"/>
+                  <path d="M20 14a8 8 0 0 1-13.7 5.6L4 17"/>
+                </svg>
+                <h3>Sống xanh và tái sử dụng</h3>
+              </div>
+              <p>Túi vải mộc hạn chế rác nhựa một lần, gọn xinh khi đặt bàn học, tủ đồ hay làm quà tặng.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. STORY ============ -->
+    <section class="band" id="cau-chuyen">
+      <div class="wrap story-grid">
+        <div class="framed-photo tall sage-plate">
+          <img src="assets/img/real-picking-2.jpg" alt="Các bạn học sinh trong nhóm dự án trực tiếp thu hái lá chè tươi ngoài đồi chè" loading="lazy">
+        </div>
+        <div>
+          <h2>Một chiếc túi nhỏ – câu chuyện của ý tưởng xanh</h2>
+          <p class="lead">
+            Từ những góc tủ dễ ẩm mốc vào mùa nồm và mùi bí trong giày dép, nhóm học sinh chúng em đặt câu hỏi: vì sao không kết hợp thảo mộc sẵn có quanh nhà với vật liệu hút ẩm an toàn?
+          </p>
+          <p>
+            Mỗi mẻ túi thơm bắt đầu từ chuyến hái lá chè tươi ngoài đồi, sơ chế sạch, phơi ráo cùng sả, quế thanh và hoa hồi. Trong phòng thực hành, nhóm cân đo nhiều tỉ lệ phối trộn giữa thảo mộc và lớp than hoạt tính – silica gel để hương thơm dịu nhẹ, không nồng gắt.
+          </p>
+          <div class="story-highlights">
+            <span class="meta-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>
+              Lá chè và sả tươi
+            </span>
+            <span class="meta-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>
+              Quế thanh và hoa hồi
+            </span>
+            <span class="meta-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>
+              Than hoạt tính và silica gel
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. PRODUCT SHOWCASE ============ -->
+    <section class="band band-sage" id="san-pham">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Chọn phân loại và combo phù hợp</h2>
+          <p class="lead">Một dòng túi thảo mộc thủ công với bốn quy cách tiện chọn cho sử dụng hằng ngày hoặc làm quà tặng ý nghĩa.</p>
+        </div>
+
+        <div class="sku-tabs" role="tablist" aria-label="Chọn phân loại sản phẩm" id="skuTabs"></div>
+
+        <div class="product-grid">
+          <div class="product-gallery">
+            <div class="product-main-shot">
+              <img id="skuMainImg" src="assets/img/sku-standard.jpg" alt="Túi thơm thảo mộc vải linen rút dây">
+            </div>
+            <div class="product-thumbs" id="skuThumbs"></div>
+            <p class="image-note">Ảnh minh họa bố cục sạch để tham khảo kiểu dáng; nhóm sẽ cập nhật thêm ảnh chụp studio mới khi có bộ ảnh chính thức.</p>
+          </div>
+
+          <div class="ticket-card">
+            <div class="ticket-inner">
+              <div class="ticket-head">
+                <h3 id="skuName">Túi lẻ tiêu chuẩn</h3>
+                <span class="badge-soft" id="skuBadge">Phổ biến</span>
+              </div>
+              <p id="skuDesc" class="lead"></p>
+              <div class="price-line" id="skuPrice">Liên hệ báo giá</div>
+              <dl class="spec-list" id="skuSpecs"></dl>
+
+              <div class="buy-controls">
+                <div class="stepper" aria-label="Chọn số lượng">
+                  <button type="button" id="qtyMinus" aria-label="Giảm số lượng">−</button>
+                  <input type="number" id="qtyInput" value="1" min="1" max="99" aria-label="Số lượng">
+                  <button type="button" id="qtyPlus" aria-label="Tăng số lượng">+</button>
+                </div>
+                <button type="button" class="btn btn-primary" id="addToCartBtn">Thêm vào giỏ</button>
+                <button type="button" class="btn btn-ghost" id="buyNowBtn">Đặt ngay</button>
+              </div>
+
+              <div class="mini-cart-bar" id="miniCartBar" hidden>
+                <span id="miniCartText"></span>
+                <a class="btn btn-gold btn-sm" href="#dat-hang">Điền thông tin đặt hàng</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. 8-STEP PROCESS ============ -->
+    <section class="band band-dark" id="quy-trinh">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Quy trình 8 bước làm túi thơm</h2>
+          <p class="lead">Từng bước được nhóm học sinh thực hiện thủ công, ghi chép tỉ mỉ từ đồi chè đến hộp quà hoàn chỉnh.</p>
+        </div>
+
+        <div class="batch-bar">
+          <div class="batch-chip">
+            <strong>Lá chè và sả tươi</strong>
+            <span>Nhóm hương thanh mát chủ đạo</span>
+          </div>
+          <div class="batch-chip">
+            <strong>Quế và hoa hồi</strong>
+            <span>Nốt hương ấm dịu, thư giãn</span>
+          </div>
+          <div class="batch-chip">
+            <strong>Than và silica gel</strong>
+            <span>Hỗ trợ hút ẩm và khử mùi kín</span>
+          </div>
+          <div class="batch-chip">
+            <strong>Thẻ chỉ thị độ ẩm</strong>
+            <span>Nhận biết thời điểm phơi tái sinh</span>
+          </div>
+        </div>
+
+        <div class="process-rail" id="processRail" aria-label="Danh sách 8 bước quy trình"></div>
+
+        <div class="process-actions">
+          <a class="btn btn-ghost-dark btn-sm" href="#video-quy-trinh">Xem video thực tế quy trình</a>
+          <div class="rail-controls">
+            <button type="button" class="icon-circle-btn" id="railPrev" aria-label="Cuộn sang trái">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="icon-circle-btn" id="railNext" aria-label="Cuộn sang phải">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. VIDEO SHOWCASE ============ -->
+    <section class="band" id="video-quy-trinh">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Video dự án và hành trình nguyên liệu</h2>
+          <p class="lead">Tối ưu nhẹ dưới 20 MB để xem nhanh trên điện thoại, đồng thời sẵn sàng nhúng YouTube khi nhóm đăng tải.</p>
+        </div>
+
+        <div class="video-tabs" role="tablist" aria-label="Chọn video" id="videoTabs"></div>
+
+        <div class="video-stage">
+          <div class="video-frame" id="videoFrame"></div>
+          <div class="video-caption">
+            <div>
+              <h3 id="videoTitle"></h3>
+              <p id="videoDesc"></p>
+            </div>
+            <span class="badge-soft num" id="videoDuration"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. APPLICATIONS & SURVEY ============ -->
+    <section class="band band-sage" id="khao-sat">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Ứng dụng thực tế và khảo sát người dùng</h2>
+          <p class="lead">Mục tiêu không chỉ là một sản phẩm dự thi, mà là vật dụng hữu ích hằng ngày trong gia đình, lớp học và văn phòng.</p>
+        </div>
+
+        <div class="cols-3">
+          <article class="info-card">
+            <div class="info-card-media">
+              <img src="assets/img/real-car-test.jpg" alt="Người dùng trực tiếp trải nghiệm mùi hương túi thơm thảo mộc bên trong ô tô" loading="lazy">
+            </div>
+            <div class="info-card-body">
+              <h3>Khử mùi xe hơi và tủ đồ</h3>
+              <p>Đặt gọn ở taplo, hộc cửa xe, tủ quần áo hay kệ giày để giảm cảm giác ẩm bí và tạo hương mộc dịu nhẹ.</p>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-media">
+              <img src="assets/img/real-teacher-2.jpg" alt="Thầy giáo trực tiếp quan sát và góp ý cho mẫu túi thơm thảo mộc" loading="lazy">
+            </div>
+            <div class="info-card-body">
+              <h3>Lấy góp ý từ người thật</h3>
+              <p>Mẫu thử được gửi thầy cô và phụ huynh kiểm tra trực tiếp để cân chỉnh độ đậm mùi và hình dáng túi.</p>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-media">
+              <img src="assets/img/real-research.jpg" alt="Thành viên nhóm ghi chép và tổng hợp tài liệu nghiên cứu dự án" loading="lazy">
+            </div>
+            <div class="info-card-body">
+              <h3>Ghi chép minh bạch</h3>
+              <p>Mọi thử nghiệm tỉ lệ phối trộn, nhận xét người dùng và kế hoạch cải tiến đều được lưu lại trong sổ dự án.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="survey-box" id="surveyBox"></div>
+      </div>
+    </section>
+
+    <!-- ============ 9. PROOFS & TIMELINE ============ -->
+    <section class="band" id="minh-chung">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Minh chứng và lộ trình dự án</h2>
+          <p class="lead">Khu vực lưu trữ hồ sơ thực tế của dự án — chỉ hiển thị tài liệu thật khi nhóm hoàn thiện bản scan.</p>
+        </div>
+
+        <div class="proof-grid" id="proofGrid"></div>
+        <div class="timeline" id="timelineGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 10. TEAM ============ -->
+    <section class="band band-sage" id="du-an">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Nhóm học sinh thực hiện</h2>
+          <p class="lead">Năm thành viên cùng chung ý tưởng biến thảo mộc địa phương thành sản phẩm hữu ích và thân thiện với môi trường.</p>
+        </div>
+
+        <div class="about-meta-grid">
+          <div class="about-mini">
+            <strong>Cuộc thi</strong>
+            <span data-bind="brand.competition">Cuộc thi Học sinh sinh viên với ý tưởng khởi nghiệp lần thứ IX (2026–2027)</span>
+          </div>
+          <div class="about-mini">
+            <strong>Đơn vị / Trường học</strong>
+            <span data-bind="brand.school">Đang cập nhật</span>
+          </div>
+          <div class="about-mini">
+            <strong>Địa phương</strong>
+            <span data-bind="brand.locality">Đang cập nhật</span>
+          </div>
+        </div>
+
+        <div class="team-grid" id="teamGrid"></div>
+        <p class="advisor-line">Giáo viên hướng dẫn: <strong data-bind="brand.advisor">Đang cập nhật</strong></p>
+      </div>
+    </section>
+
+    <!-- ============ 11. GALLERY ============ -->
+    <section class="band" id="thu-vien">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Khoảnh khắc thực tế của dự án</h2>
+          <p class="lead">Hình ảnh ghi lại từ đồi chè, phòng thực hành, buổi thử nghiệm đến những chiếc túi và hộp quà đầu tiên.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="gallery-more">
+          <button type="button" class="btn btn-ghost" id="galleryToggleBtn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12. POLICIES ============ -->
+    <section class="band band-sage" id="chinh-sach">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Chính sách và hướng dẫn sử dụng</h2>
+          <p class="lead">Các điều khoản ngắn gọn, dễ hiểu giúp khách hàng yên tâm khi đặt mua và sử dụng túi thơm thảo mộc.</p>
+        </div>
+
+        <div class="policy-list">
+          <details class="policy-item" open>
+            <summary>Đặt hàng và xác nhận</summary>
+            <div class="policy-body">
+              <p>Khách hàng chọn phân loại và số lượng ngay trên website rồi gửi đơn tại mục Đặt hàng. Hệ thống sẽ tạo mã đơn <strong>TM-XXXXXX</strong>. Nhóm sẽ liên hệ xác nhận báo giá (với các mục chưa niêm yết giá), phí vận chuyển và thời gian giao qua số <strong>0346 761 380</strong> hoặc Zalo.</p>
+            </div>
+          </details>
+
+          <details class="policy-item">
+            <summary>Giao nhận và thanh toán</summary>
+            <div class="policy-body">
+              <p>Hỗ trợ giao trực tiếp khu vực gần dự án hoặc gửi bưu cục toàn quốc. Hình thức thanh toán (tiền mặt khi nhận hàng hoặc chuyển khoản sau khi xác nhận đơn) sẽ được thông báo rõ trước khi gửi.</p>
+            </div>
+          </details>
+
+          <details class="policy-item">
+            <summary>Đổi trả sản phẩm</summary>
+            <div class="policy-body">
+              <p>Nếu túi bị rách, ẩm mốc do vận chuyển hoặc giao sai phân loại đã chốt, vui lòng chụp ảnh và liên hệ Zalo <strong>0346 761 380</strong> trong vòng 3 ngày kể từ khi nhận hàng để nhóm hỗ trợ đổi mới.</p>
+            </div>
+          </details>
+
+          <details class="policy-item">
+            <summary>Bảo quản và tái sử dụng</summary>
+            <div class="policy-body">
+              <p>Không ngâm túi trực tiếp vào nước. Khi thẻ chỉ thị độ ẩm chuyển màu báo no ẩm, đặt túi ở nơi nắng nhẹ thoáng gió khoảng vài giờ để giải phóng bớt ẩm trước khi dùng lại. Bảo quản túi chưa mở trong bao kín, nơi khô ráo.</p>
+            </div>
+          </details>
+
+          <details class="policy-item">
+            <summary>Bảo vệ thông tin khách hàng</summary>
+            <div class="policy-body">
+              <p>Họ tên, số điện thoại và địa chỉ chỉ dùng cho việc xác nhận và giao đơn hàng. Khi tra cứu công khai bằng SĐT và mã đơn, hệ thống ẩn địa chỉ chi tiết và chỉ hiển thị một phần số điện thoại.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 13. ORDER FORM ============ -->
+    <section class="band" id="dat-hang">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Đặt túi thơm thảo mộc</h2>
+          <p class="lead">Chọn nhiều phân loại trong cùng một đơn. Đơn hàng được lưu trực tuyến lên Google Sheets của nhóm (hoặc gửi thẳng qua Zalo).</p>
+        </div>
+
+        <div class="order-grid">
+          <div class="form-card">
+            <form id="orderForm" novalidate>
+              <h3 style="margin-bottom:.75rem">Danh sách sản phẩm trong đơn</h3>
+              <div class="cart-lines" id="cartLines"></div>
+              <div class="cart-add-row">
+                <select id="quickAddSelect" aria-label="Chọn thêm phân loại sản phẩm"></select>
+                <button type="button" class="btn btn-ghost btn-sm" id="quickAddBtn">+ Thêm phân loại</button>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="custName">Họ và tên *</label>
+                  <input type="text" id="custName" name="name" placeholder="Ví dụ: Nguyễn Văn An" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="custPhone">Số điện thoại / Zalo *</label>
+                  <input type="tel" id="custPhone" name="phone" placeholder="Ví dụ: 0346761380" required autocomplete="tel">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="custAddress">Địa chỉ nhận hàng *</label>
+                <input type="text" id="custAddress" name="address" placeholder="Số nhà, thôn/xóm, xã/phường, tỉnh/thành phố" required autocomplete="street-address">
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="custTime">Thời gian mong muốn nhận</label>
+                  <input type="text" id="custTime" name="deliveryTime" placeholder="Ví dụ: Buổi chiều sau 17h">
+                </div>
+                <div class="field">
+                  <label for="custNote">Ghi chú thêm</label>
+                  <input type="text" id="custNote" name="note" placeholder="Ví dụ: Kèm thiệp quà tặng">
+                </div>
+              </div>
+
+              <div class="hero-ctas" style="margin:.75rem 0 0">
+                <button type="submit" class="btn btn-primary" id="submitOrderBtn">Gửi đơn hàng</button>
+                <a class="btn btn-gold" id="orderZaloDirect" href="https://zalo.me/0346761380" target="_blank" rel="noopener">Gửi nhanh qua Zalo</a>
+              </div>
+
+              <div class="form-msg" id="orderMsg" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+
+          <aside class="seller-card" aria-label="Thông tin liên hệ người bán">
+            <h3 data-bind="brand.name">Túi Thơm Thảo Mộc</h3>
+            <p data-bind="brand.slogan">Mang hương thơm lan toả cộng đồng</p>
+            <div class="seller-total">
+              <span>Tạm tính (<span id="summaryQty" class="num">0</span> món)</span>
+              <strong id="summaryTotal">Liên hệ báo giá</strong>
+            </div>
+            <p style="margin-bottom:.35rem">Hotline và Zalo: <strong data-bind="contact.phoneDisplay" style="color:var(--giay)">0346 761 380</strong></p>
+            <p style="margin-bottom:.35rem">Email: <strong data-bind="contact.email" style="color:var(--giay);word-break:break-all">phanvietk42cttt@gmail.com</strong></p>
+            <p>Địa chỉ: <span data-bind="brand.address">Đang cập nhật</span></p>
+            <div class="seller-btns">
+              <a class="btn btn-gold btn-sm" href="tel:0346761380" data-bind-href="tel">Gọi ngay</a>
+              <a class="btn btn-ghost-dark btn-sm" id="sellerZaloBtn" href="https://zalo.me/0346761380" target="_blank" rel="noopener">Nhắn Zalo</a>
+            </div>
+            <p class="seller-note" id="apiStatusNote"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 14. ORDER LOOKUP ============ -->
+    <section class="band band-sage" id="tra-cuu">
+      <div class="wrap">
+        <div class="center-head">
+          <h2>Tra cứu đơn hàng</h2>
+          <p class="lead">Nhập số điện thoại đặt hàng và mã đơn (ví dụ <strong>TM-8K4P2X</strong>) để kiểm tra trạng thái xử lý trên mọi thiết bị.</p>
+        </div>
+
+        <div class="track-card">
+          <form class="track-form" id="trackForm" novalidate>
+            <div class="field">
+              <label for="trackPhone">Số điện thoại</label>
+              <input type="tel" id="trackPhone" placeholder="0346761380" required>
+            </div>
+            <div class="field">
+              <label for="trackCode">Mã đơn hàng</label>
+              <input type="text" id="trackCode" placeholder="TM-XXXXXX" required>
+            </div>
+            <button type="submit" class="btn btn-primary" id="trackBtn">Tra cứu</button>
+          </form>
+          <div class="track-result" id="trackResult" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 15. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Túi Thơm Thảo Mộc</h3>
+          <p>Dự án khởi nghiệp xanh của học sinh — kết hợp thảo mộc địa phương (lá chè, sả, quế, hoa hồi) với lớp hút ẩm – khử mùi thân thiện môi trường.</p>
+        </div>
+        <div>
+          <h3>Khám phá nhanh</h3>
+          <ul class="footer-links">
+            <li><a href="#cau-chuyen">Câu chuyện dự án</a></li>
+            <li><a href="#san-pham">Phân loại và combo</a></li>
+            <li><a href="#quy-trinh">Quy trình 8 bước</a></li>
+            <li><a href="#video-quy-trinh">Video thực tế</a></li>
+            <li><a href="#thu-vien">Thư viện ảnh</a></li>
+            <li><a href="#tra-cuu">Tra cứu đơn hàng</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Liên hệ</h3>
+          <ul class="footer-links">
+            <li>Hotline/Zalo: <a href="tel:0346761380" data-bind="contact.phoneDisplay" data-bind-href="tel">0346 761 380</a></li>
+            <li>Email: <a href="mailto:phanvietk42cttt@gmail.com" data-bind="contact.email">phanvietk42cttt@gmail.com</a></li>
+            <li>Fanpage: <a href="https://www.facebook.com/nguyenphuonghoachuyenquanaonu/" target="_blank" rel="noopener">Túi Thảo Mộc Hút Ẩm Khử Mùi</a></li>
+            <li>Địa chỉ: <span data-bind="brand.address">Đang cập nhật</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Quét mã Zalo</h3>
+          <div class="qr-box">
+            <img src="assets/qr.png" alt="Mã QR nhắn Zalo đặt Túi Thơm Thảo Mộc" width="118" height="118">
+            <a href="assets/qr.png" download="qr-tui-thom-thao-moc.png">Tải mã QR</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-crew" id="footerCrew"></div>
+
+      <div class="footer-bottom">
+        <span>© 2026–2027 Túi Thơm Thảo Mộc Hút Ẩm – Khử Mùi · Sản phẩm dự án học sinh.</span>
+        <a class="admin-foot-link" href="admin/">Quản trị đơn hàng</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ 16. FLOATING QUICK CONTACT ============ -->
+  <div class="quick-fab">
+    <div class="quick-menu" id="quickMenu" hidden>
+      <a class="quick-pill" href="tel:0346761380" data-bind-href="tel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.19a2 2 0 0 1 2.11-.45c.84.29 1.71.5 2.61.62A2 2 0 0 1 22 16.92Z"/>
+        </svg>
+        Gọi ngay
+      </a>
+      <a class="quick-pill" href="https://zalo.me/0346761380" target="_blank" rel="noopener" data-bind-href="zalo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/>
+        </svg>
+        Nhắn Zalo
+      </a>
+    </div>
+    <button type="button" class="quick-toggle" id="quickToggle" aria-label="Liên hệ nhanh" aria-expanded="false" aria-controls="quickMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ============ DIALOGS ============ -->
+  <dialog class="app-dialog lightbox" id="lightboxDlg" aria-labelledby="lightboxTitle">
+    <div class="dlg-head">
+      <h3 id="lightboxTitle">Xem ảnh</h3>
+      <button type="button" class="dlg-close" data-close-dlg aria-label="Đóng hộp thoại">×</button>
+    </div>
+    <div class="dlg-body">
+      <img id="lightboxImg" src="assets/img/hero-main.jpg" alt="Ảnh xem phóng to">
+      <p id="lightboxDesc" style="margin:.9rem 0 0;color:var(--muted-on-dark);font-size:.94rem"></p>
+    </div>
+  </dialog>
+
+  <dialog class="app-dialog" id="stepDlg" aria-labelledby="stepDlgTitle">
+    <div class="dlg-head">
+      <h3 id="stepDlgTitle">Bước quy trình</h3>
+      <button type="button" class="dlg-close" data-close-dlg aria-label="Đóng hộp thoại">×</button>
+    </div>
+    <div class="dlg-body">
+      <img id="stepDlgImg" src="assets/img/real-picking-2.jpg" alt="Ảnh minh họa bước quy trình">
+      <p id="stepDlgDetail" style="margin:.95rem 0 0"></p>
+      <div class="dlg-tip" id="stepDlgTip"></div>
+      <div class="dlg-nav">
+        <button type="button" class="btn btn-ghost btn-sm" id="stepPrevBtn">← Bước trước</button>
+        <button type="button" class="btn btn-primary btn-sm" id="stepNextBtn">Bước tiếp theo →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

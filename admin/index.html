@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị đơn hàng – Túi Thơm Thảo Mộc</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../">
+        <img src="../assets/logo.svg" alt="Biểu trưng Túi Thơm Thảo Mộc" width="42" height="42">
+        <span class="brand-wordmark">
+          <strong>QUẢN TRỊ ĐƠN HÀNG</strong>
+          <span>Túi Thơm Thảo Mộc</span>
+        </span>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="../">← Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="wrap admin-shell" style="padding-top:calc(var(--header-h) + 2rem)">
+    <div class="form-card" id="loginCard" style="max-width:460px;margin:2rem auto">
+      <h1 style="font-size:2rem;margin-bottom:.45rem">Đăng nhập quản trị</h1>
+      <p class="lead" style="font-size:.95rem">Nhập mã PIN đã đặt trong <code>ADMIN_PIN</code> của Google Apps Script để xem và cập nhật đơn hàng.</p>
+      <form id="loginForm" style="margin-top:1rem">
+        <div class="field">
+          <label for="pinInput">Mã PIN quản trị</label>
+          <input type="password" id="pinInput" placeholder="Nhập mã PIN…" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%">Vào trang quản trị</button>
+        <div class="form-msg" id="loginMsg" role="status" hidden></div>
+      </form>
+    </div>
+
+    <section id="dashSection" hidden>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
+        <div>
+          <h1 style="font-size:2.1rem">Danh sách đơn hàng</h1>
+          <p class="lead" style="margin:.25rem 0 0;font-size:.94rem">Dữ liệu đọc và cập nhật trực tiếp trên Google Sheets.</p>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn">Làm mới</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div class="admin-stats" id="statsBar"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem">
+        <input type="search" id="searchInput" placeholder="Tìm theo tên, SĐT hoặc mã đơn…" aria-label="Tìm đơn hàng" style="flex:1;min-width:220px;min-height:44px;padding:.55rem .85rem;border-radius:8px;border:1.5px solid var(--input-border);background:var(--giay)">
+        <select id="statusFilter" aria-label="Lọc theo trạng thái" style="min-height:44px;padding:.5rem .85rem;border-radius:8px;border:1.5px solid var(--input-border);background:var(--giay)">
+          <option value="">Tất cả trạng thái</option>
+          <option value="Chờ xác nhận">Chờ xác nhận</option>
+          <option value="Đã xác nhận">Đã xác nhận</option>
+          <option value="Đang giao">Đang giao</option>
+          <option value="Hoàn thành">Hoàn thành</option>
+          <option value="Đã hủy">Đã hủy</option>
+        </select>
+      </div>
+
+      <div class="table-scroll">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Mã đơn / Thời gian</th>
+              <th>Khách hàng</th>
+              <th>Sản phẩm và Tổng</th>
+              <th>Trạng thái và Ghi chú nội bộ</th>
+              <th>Lưu</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+      <div class="form-msg" id="dashMsg" role="status" hidden></div>
+    </section>
+  </main>
+
+  <script src="../config.js"></script>
+  <script>
+    (function () {
+      const apiUrl = String((window.SITE_CONFIG && window.SITE_CONFIG.apiUrl) || "").trim();
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const vnd = (n) => (Number(n) > 0 ? Number(n).toLocaleString("vi-VN") + "đ" : "Báo giá");
+      const STATUSES = ["Chờ xác nhận", "Đã xác nhận", "Đang giao", "Hoàn thành", "Đã hủy"];
+
+      let activePin = "";
+      let allOrders = [];
+
+      function showMsg(el, kind, html) {
+        el.className = "form-msg is-" + kind;
+        el.innerHTML = html;
+        el.hidden = false;
+      }
+
+      if (!apiUrl) {
+        showMsg(
+          $("#loginMsg"),
+          "info",
+          "Chưa cấu hình <code>apiUrl</code> trong <code>site/config.js</code>. Làm theo hướng dẫn trong <code>gas/SETUP_GOOGLE_SHEETS.md</code> để kích hoạt quản trị đơn hàng trực tuyến."
+        );
+      }
+
+      async function fetchOrders(pin) {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminList", pin }),
+        });
+        return res.json();
+      }
+
+      function renderStats() {
+        const total = allOrders.length;
+        const pending = allOrders.filter((o) => o.status === "Chờ xác nhận").length;
+        const done = allOrders.filter((o) => o.status === "Hoàn thành").length;
+        const revenue = allOrders
+          .filter((o) => o.status !== "Đã hủy")
+          .reduce((s, o) => s + Number(o.total || 0), 0);
+        $("#statsBar").innerHTML = `
+          <div class="stat-card"><span>Tổng số đơn</span><strong>${total}</strong></div>
+          <div class="stat-card"><span>Chờ xác nhận</span><strong>${pending}</strong></div>
+          <div class="stat-card"><span>Hoàn thành</span><strong>${done}</strong></div>
+          <div class="stat-card"><span>Doanh thu ghi nhận</span><strong>${revenue > 0 ? vnd(revenue) : "0đ"}</strong></div>`;
+      }
+
+      function renderTable() {
+        const q = ($("#searchInput").value || "").trim().toLowerCase();
+        const st = $("#statusFilter").value;
+        const filtered = allOrders.filter((o) => {
+          if (st && o.status !== st) return false;
+          if (!q) return true;
+          return (
+            o.code.toLowerCase().includes(q) ||
+            o.name.toLowerCase().includes(q) ||
+            o.phone.toLowerCase().includes(q)
+          );
+        });
+
+        if (!filtered.length) {
+          $("#ordersBody").innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:1.5rem">Không có đơn hàng nào khớp bộ lọc.</td></tr>`;
+          return;
+        }
+
+        $("#ordersBody").innerHTML = filtered
+          .map((o) => {
+            const dt = o.createdAt ? new Date(o.createdAt).toLocaleString("vi-VN") : "";
+            const itemsText = (o.items || []).map((it) => `${esc(it.name)} × ${esc(it.qty)}`).join("<br>");
+            const opts = STATUSES.map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("");
+            return `
+              <tr data-code="${esc(o.code)}">
+                <td><strong class="num">${esc(o.code)}</strong><br><small style="color:var(--dat)">${esc(dt)}</small></td>
+                <td><strong>${esc(o.name)}</strong><br><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a><br><small style="color:var(--muted)">${esc(o.address)}</small>${o.note ? `<br><small>Ghi chú: ${esc(o.note)}</small>` : ""}</td>
+                <td>${itemsText}<br><strong class="num">${vnd(o.total)}</strong></td>
+                <td>
+                  <select class="row-status" aria-label="Trạng thái ${esc(o.code)}" style="width:100%;min-height:38px;margin-bottom:.4rem;padding:.35rem;border-radius:6px;border:1px solid var(--input-border)">${opts}</select>
+                  <input type="text" class="row-note" value="${esc(o.adminNote || "")}" placeholder="Ghi chú nội bộ / giao hàng…" style="width:100%;min-height:36px;padding:.35rem .5rem;border-radius:6px;border:1px solid var(--input-border)">
+                </td>
+                <td><button type="button" class="btn btn-primary btn-sm row-save">Lưu</button></td>
+              </tr>`;
+          })
+          .join("");
+
+        document.querySelectorAll(".row-save").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const tr = btn.closest("tr");
+            const code = tr.getAttribute("data-code");
+            const status = tr.querySelector(".row-status").value;
+            const adminNote = tr.querySelector(".row-note").value;
+            btn.disabled = true;
+            btn.textContent = "…";
+            try {
+              const res = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "adminUpdate", pin: activePin, code, status, adminNote }),
+              });
+              const data = await res.json();
+              if (!data || !data.ok) throw new Error((data && data.error) || "Cập nhật thất bại");
+              const found = allOrders.find((x) => x.code === code);
+              if (found) {
+                found.status = status;
+                found.adminNote = adminNote;
+              }
+              renderStats();
+              showMsg($("#dashMsg"), "ok", `Đã cập nhật đơn <strong>${esc(code)}</strong> → <strong>${esc(status)}</strong>.`);
+            } catch (err) {
+              showMsg($("#dashMsg"), "error", `Lỗi lưu đơn ${esc(code)}: ${esc(err.message)}`);
+            } finally {
+              btn.disabled = false;
+              btn.textContent = "Lưu";
+            }
+          });
+        });
+      }
+
+      $("#loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!apiUrl) return;
+        const pin = $("#pinInput").value.trim();
+        $("#loginBtn").disabled = true;
+        $("#loginBtn").textContent = "Đang kiểm tra…";
+        try {
+          const data = await fetchOrders(pin);
+          if (!data || !data.ok) throw new Error((data && data.error) || "Sai mã PIN");
+          activePin = pin;
+          allOrders = data.orders || [];
+          $("#loginCard").hidden = true;
+          $("#dashSection").hidden = false;
+          renderStats();
+          renderTable();
+        } catch (err) {
+          showMsg($("#loginMsg"), "error", esc(err.message));
+        } finally {
+          $("#loginBtn").disabled = false;
+          $("#loginBtn").textContent = "Vào trang quản trị";
+        }
+      });
+
+      $("#refreshBtn").addEventListener("click", async () => {
+        if (!activePin || !apiUrl) return;
+        const data = await fetchOrders(activePin);
+        if (data && data.ok) {
+          allOrders = data.orders || [];
+          renderStats();
+          renderTable();
+          showMsg($("#dashMsg"), "ok", "Đã làm mới danh sách đơn hàng.");
+        }
+      });
+
+      $("#logoutBtn").addEventListener("click", () => {
+        activePin = "";
+        allOrders = [];
+        $("#pinInput").value = "";
+        $("#dashSection").hidden = true;
+        $("#loginCard").hidden = false;
+      });
+
+      $("#searchInput").addEventListener("input", renderTable);
+      $("#statusFilter").addEventListener("change", renderTable);
+    })();
+  </script>
+</body>
+</html>
