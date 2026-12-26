@@ -888,11 +888,57 @@ p {
 .framed-photo img {
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: min(72vh, 520px);
+  max-height: min(74vh, 540px);
   object-fit: cover;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
   border: 1px solid rgba(255, 253, 246, .9);
+}
+
+.framed-photo img.poster-fit {
+  aspect-ratio: auto;
+  height: auto;
+  max-height: min(76vh, 560px);
+  object-fit: contain;
+  background: var(--giay);
+}
+
+/* Featured horizontal poster showcase */
+.featured-showcase {
+  max-width: 960px;
+  margin: 0 auto 2.6rem;
+}
+
+.featured-poster-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-lg);
+  position: relative;
+  text-align: left;
+  transition: transform .28s var(--ease-out);
+}
+
+.featured-poster-btn:hover {
+  transform: translateY(-3px);
+}
+
+.featured-poster-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 2px solid var(--vang);
+}
+
+.featured-poster-cap {
+  text-align: center;
+  font-size: .88rem;
+  color: var(--dat);
+  margin: .75rem auto 0;
 }
 
 .framed-photo.tall img {
@@ -1073,7 +1119,8 @@ p {
 .product-main-shot img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--kem);
   transition: opacity .25s ease;
 }
 
@@ -1527,7 +1574,7 @@ p {
 }
 
 .info-card-media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--nhat);
 }
@@ -1536,6 +1583,23 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.info-card-media.is-contain {
+  background: var(--kem);
+}
+
+.info-card-media.is-contain img {
+  object-fit: contain;
+}
+
+.info-card-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .info-card-body {

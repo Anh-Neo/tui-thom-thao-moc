@@ -97,8 +97,8 @@ window.SITE_CONFIG = {
       price: 0,
       isEstimatedPrice: true,
       unit: "túi",
-      image: "assets/img/sku-window-v2.jpg",
-      imageAlt: "Hai túi thơm cửa sổ lưới bố vàng và xanh rêu lộ thẻ chỉ thị độ ẩm 4 chấm xanh bên trong",
+      image: "assets/img/hand-window-sq-v3.jpg",
+      imageAlt: "Tay cầm túi lưới bố trong suốt lộ thẻ chỉ thị độ ẩm 4 chấm xanh và tem QR thật",
       specs: {
         "Thành phần": "Thảo mộc khô, than hoạt tính, hạt silica gel, thẻ chỉ thị độ ẩm",
         "Bao bì": "Túi rút dây viền bố/xanh rêu, mặt lưới trong suốt toàn thân",
@@ -115,8 +115,8 @@ window.SITE_CONFIG = {
       price: 0,
       isEstimatedPrice: true,
       unit: "combo",
-      image: "assets/img/sku-combo-v2.jpg",
-      imageAlt: "Năm mẫu túi thơm thảo mộc thực tế xếp hàng dưới nắng gồm lưới xanh, trắng kem, lưới bố, be ruy-băng đỏ và xám cúc vàng",
+      image: "assets/img/poster-wide-v3.jpg",
+      imageAlt: "Poster ngang trọn bộ 5 mẫu túi thơm thảo mộc thực tế và hộp đựng sản phẩm",
       specs: {
         "Quy cách": "Set túi thảo mộc phối đa dạng màu và kiểu dáng thực tế",
         "Phù hợp": "Gia đình, ký túc xá, văn phòng nhỏ hoặc dùng thử nhiều góc phòng",
@@ -299,14 +299,14 @@ window.SITE_CONFIG = {
    * Thư viện ảnh thật (từ video gốc + Google Drive Full HD)
    */
   gallery: [
-    { src: "assets/img/real-grass-5bags.jpg", tag: "Ảnh chụp thật", caption: "Năm mẫu túi thơm thảo mộc thực tế dưới nắng sớm giữa vườn xanh" },
-    { src: "assets/img/real-lineup-original.jpg", tag: "Trọn bộ 5 mẫu", caption: "Đủ 5 kiểu dáng thực tế: lưới xanh rêu, trắng kem, lưới bố, be ruy-băng đỏ và xám cúc vàng" },
-    { src: "assets/img/real-hand-window.jpg", tag: "Cận cảnh thật", caption: "Túi lưới bố trong suốt lộ thẻ chỉ thị độ ẩm 4 chấm xanh và tem QR" },
-    { src: "assets/img/real-wardrobe-shoes.jpg", tag: "Ứng dụng thật", caption: "Túi lưới xanh rêu treo thực tế trong tủ quần áo và kệ giày" },
+    { src: "assets/img/poster-hero-v3.jpg", tag: "Poster chính", caption: "Túi thơm thảo mộc Hút ẩm – Khử mùi cùng 4 lợi ích và 4 thành phần chính" },
+    { src: "assets/img/poster-wide-v3.jpg", tag: "Trọn bộ 5 mẫu", caption: "Đủ 5 kiểu dáng thực tế cùng hộp đựng sản phẩm và bảng gỗ thông điệp" },
+    { src: "assets/img/hand-window-v3.jpg", tag: "Cận cảnh thật", caption: "Tay cầm túi lưới bố trong suốt lộ thẻ chỉ thị độ ẩm 4 chấm xanh và tem QR" },
+    { src: "assets/img/wardrobe-shoes-v3.jpg", tag: "Ứng dụng thật", caption: "Túi lưới xanh rêu treo thực tế trong tủ quần áo và kệ giày gỗ" },
+    { src: "assets/img/desk-bgh-v3.jpg", tag: "Góc làm việc", caption: "Túi be thắt ruy-băng đỏ hoa nhỏ đặt trên bàn làm việc cạnh laptop và chậu cây" },
     { src: "assets/img/real-box-original.jpg", tag: "Hộp quà thật", caption: "Hộp quà đen nắp gập dán tem lớn Túi Thơm Thảo Mộc có mã QR" },
     { src: "assets/img/real-lifestyle-lake.jpg", tag: "Ngoại cảnh", caption: "Nhóm mang đủ các mẫu túi thơm ra hồ chụp ảnh giới thiệu dự án" },
     { src: "assets/img/real-lifestyle-road.jpg", tag: "Ngoại cảnh", caption: "Các thành viên cùng kiểm tra túi mẫu trên đường làng đầy nắng" },
-    { src: "assets/img/real-desk-bgh.jpg", tag: "Góc làm việc", caption: "Túi be thắt ruy-băng đỏ hoa nhỏ đặt tại bàn làm việc và góp ý dự án" },
     { src: "assets/img/real-tea-hill.jpg", tag: "Nguồn nguyên liệu", caption: "Đồi chè xanh địa phương — nguồn lá chè tươi của dự án" },
     { src: "assets/img/real-picking-2.jpg", tag: "Thu hái", caption: "Nhóm trực tiếp hái lá chè tươi ngoài đồi" },
     { src: "assets/img/real-ingredients.jpg", tag: "Thành phần", caption: "Sả tươi, lá chè, quế, hoa hồi, than hoạt tính, silica gel và thẻ chỉ thị độ ẩm" },
