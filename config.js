@@ -79,8 +79,8 @@ window.SITE_CONFIG = {
       price: 0,
       isEstimatedPrice: true,
       unit: "túi",
-      image: "assets/img/sku-standard-v2.jpg",
-      imageAlt: "Túi thơm thảo mộc vải be thắt ruy-băng đỏ điểm hoa nhỏ và túi vải xám nắp gập cúc vàng",
+      image: "assets/img/sku-standard-v3.jpg",
+      imageAlt: "Cận cảnh mẫu túi thật: túi vải be thắt ruy-băng đỏ hoa nhỏ, túi xám cúc vàng và túi lưới bố báo ẩm có tem QR",
       specs: {
         "Thành phần": "Lá chè, sả, quế, hoa hồi, than hoạt tính, hạt hút ẩm silica gel",
         "Bao bì": "Túi rút dây vải be thắt ruy-băng đỏ hoặc túi vải xám cúc vàng",
