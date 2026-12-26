@@ -115,8 +115,8 @@ window.SITE_CONFIG = {
       price: 0,
       isEstimatedPrice: true,
       unit: "combo",
-      image: "assets/img/poster-wide-v3.jpg",
-      imageAlt: "Poster ngang trọn bộ 5 mẫu túi thơm thảo mộc thực tế và hộp đựng sản phẩm",
+      image: "assets/img/poster-hero-v3.jpg",
+      imageAlt: "Poster Túi thơm thảo mộc Hút ẩm – Khử mùi cùng 5 mẫu túi thật, 4 lợi ích và 4 thành phần chính",
       specs: {
         "Quy cách": "Set túi thảo mộc phối đa dạng màu và kiểu dáng thực tế",
         "Phù hợp": "Gia đình, ký túc xá, văn phòng nhỏ hoặc dùng thử nhiều góc phòng",
@@ -299,8 +299,8 @@ window.SITE_CONFIG = {
    * Thư viện ảnh thật (từ video gốc + Google Drive Full HD)
    */
   gallery: [
-    { src: "assets/img/poster-hero-v3.jpg", tag: "Poster chính", caption: "Túi thơm thảo mộc Hút ẩm – Khử mùi cùng 4 lợi ích và 4 thành phần chính" },
     { src: "assets/img/poster-wide-v3.jpg", tag: "Trọn bộ 5 mẫu", caption: "Đủ 5 kiểu dáng thực tế cùng hộp đựng sản phẩm và bảng gỗ thông điệp" },
+    { src: "assets/img/poster-hero-v3.jpg", tag: "Poster tổng hợp", caption: "Túi thơm thảo mộc Hút ẩm – Khử mùi cùng 4 lợi ích và 4 thành phần chính" },
     { src: "assets/img/hand-window-v3.jpg", tag: "Cận cảnh thật", caption: "Tay cầm túi lưới bố trong suốt lộ thẻ chỉ thị độ ẩm 4 chấm xanh và tem QR" },
     { src: "assets/img/wardrobe-shoes-v3.jpg", tag: "Ứng dụng thật", caption: "Túi lưới xanh rêu treo thực tế trong tủ quần áo và kệ giày gỗ" },
     { src: "assets/img/desk-bgh-v3.jpg", tag: "Góc làm việc", caption: "Túi be thắt ruy-băng đỏ hoa nhỏ đặt trên bàn làm việc cạnh laptop và chậu cây" },
