@@ -1339,13 +1339,29 @@ p {
 
 .process-rail {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(265px, 290px);
-  gap: 1.15rem;
-  overflow-x: auto;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.05rem;
   padding: .4rem 0 1.25rem;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: var(--vang) var(--reu-sau);
+}
+
+.rail-controls {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .process-rail {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(255px, 285px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--vang) var(--reu-sau);
+  }
+
+  .rail-controls {
+    display: flex;
+    gap: .5rem;
+  }
 }
 
 .step-card {
@@ -1422,14 +1438,9 @@ p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
-  margin-top: 1rem;
-}
-
-.rail-controls {
-  display: flex;
-  gap: .5rem;
+  margin-top: 1.25rem;
 }
 
 .icon-circle-btn {
