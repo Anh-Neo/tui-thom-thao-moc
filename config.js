@@ -14,10 +14,10 @@ window.SITE_CONFIG = {
     slogan: "Mang hương thơm lan toả cộng đồng",
     competition: "Cuộc thi Học sinh sinh viên với ý tưởng khởi nghiệp lần thứ IX (2026–2027)",
     stampText: "Dự án lần IX · 2026–2027",
-    school: "Đang cập nhật",
-    locality: "Đang cập nhật",
+    school: "Trường THCS Vạn Phú – Phân hiệu Vạn Thọ",
+    locality: "Xã Vạn Phú, tỉnh Thái Nguyên",
     advisor: "Đang cập nhật",
-    address: "Đang cập nhật",
+    address: "Xã Vạn Phú, tỉnh Thái Nguyên",
   },
 
   contact: {
