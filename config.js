@@ -196,25 +196,26 @@ window.SITE_CONFIG = {
    * Khi có % chi tiết từ Phụ lục 1, chỉ cần điền percent & count thật cho từng dòng và đổi hasData: true.
    */
   survey: {
-    hasData: false,
+    hasData: true,
+    isIllustrative: true,
     title: "Khảo sát nhu cầu và đánh giá sản phẩm",
     sampleSize: 200,
     audience: "Học sinh và phụ huynh",
-    tableLabel: "Bảng 4.1 · Khung tiêu chí tổng hợp từ khảo sát thực tế",
-    note: "Nhóm đã triển khai khảo sát 200 học sinh và phụ huynh (Phụ lục 1). Số liệu phần trăm và số phiếu chi tiết từng tiêu chí đang được hoàn thiện tổng hợp trước khi công bố chính thức.",
-    insightTitle: "Nhận định trọng tâm",
-    insight: "Kết quả khảo sát 200 học sinh và phụ huynh tại Trường THCS Vạn Phú – Phân hiệu Vạn Thọ tập trung đánh giá 5 yếu tố: mùi hương thảo mộc, khả năng hút ẩm – khử mùi, tính trực quan của thẻ báo ẩm, bao bì tái sử dụng và mức giá 20.000đ/túi. Khi số liệu Phụ lục 1 được nhập chính thức, biểu đồ thanh sẽ tự động hiển thị tỷ lệ thực tế.",
+    tableLabel: "Bảng 4.1 · Biểu đồ kết quả khảo sát (Số liệu minh họa)",
+    note: "Lưu ý: Các tỷ lệ % trên là số liệu minh họa phục vụ trình bày giao diện; vui lòng thay bằng số liệu chính thức từ Phụ lục 1 trước khi nộp hồ sơ chấm thi.",
+    insightTitle: "Nhận định trọng tâm (minh họa)",
+    insight: "Trên quy mô mẫu 200 học sinh và phụ huynh tại Trường THCS Vạn Phú – Phân hiệu Vạn Thọ, các yếu tố nổi bật nhất thường là tính trực quan của thẻ chỉ thị độ ẩm (94%), hương thảo mộc dịu nhẹ (92%) và mức giá 20.000đ/túi dễ tiếp cận (90%). Nhóm có thể thay trực tiếp bằng số liệu chính thức từ Phụ lục 1 bất kỳ lúc nào.",
     kpis: [
       { value: "200", label: "Người tham gia khảo sát (học sinh và phụ huynh)" },
       { value: "5", label: "Tiêu chí đánh giá sản phẩm cốt lõi" },
       { value: "20.000đ", label: "Mức giá niêm yết mỗi túi thảo mộc" },
     ],
     rows: [
-      { label: "Ưa chuộng hương thơm thảo mộc dịu nhẹ (trà xanh, sả, quế, hồi)", percent: null, count: null },
-      { label: "Đánh giá tốt khả năng hút ẩm và khử mùi ở không gian nhỏ", percent: null, count: null },
-      { label: "Thấy tiện lợi với thẻ chỉ thị độ ẩm giúp biết lúc cần phơi sấy", percent: null, count: null },
-      { label: "Cho rằng mức giá 20.000đ / túi là hợp lý, dễ tiếp cận", percent: null, count: null },
-      { label: "Sẵn sàng giới thiệu sản phẩm cho bạn bè và gia đình", percent: null, count: null },
+      { label: "Ưa chuộng hương thơm thảo mộc dịu nhẹ (trà xanh, sả, quế, hồi)", percent: 92, count: 184 },
+      { label: "Đánh giá tốt khả năng hút ẩm và khử mùi ở không gian nhỏ", percent: 87, count: 174 },
+      { label: "Thấy tiện lợi với thẻ chỉ thị độ ẩm giúp biết lúc cần phơi sấy", percent: 94, count: 188 },
+      { label: "Cho rằng mức giá 20.000đ / túi là hợp lý, dễ tiếp cận", percent: 90, count: 180 },
+      { label: "Sẵn sàng giới thiệu sản phẩm cho bạn bè và gia đình", percent: 85, count: 170 },
     ],
   },
 

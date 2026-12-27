@@ -555,7 +555,7 @@
     const rows = Array.isArray(sv.rows) ? sv.rows : [];
     const hasNumbers = Boolean(sv.hasData && rows.some((r) => typeof r.percent === "number"));
     const sampleText = sv.sampleSize
-      ? `N = ${escapeHtml(sv.sampleSize)}${sv.audience ? ` · ${escapeHtml(sv.audience)}` : ""}`
+      ? `N = ${escapeHtml(sv.sampleSize)}${sv.isIllustrative ? " · Minh họa" : sv.audience ? ` · ${escapeHtml(sv.audience)}` : ""}`
       : "Đang cập nhật";
 
     const rowsHtml = rows
@@ -610,7 +610,7 @@
           : `<div class="survey-empty"><p>${escapeHtml(sv.note || "Đang cập nhật số liệu khảo sát chính thức.")}</p></div>`
       }
       ${insightHtml}
-      ${sv.note && rows.length && !hasNumbers ? `<p class="survey-footnote">${escapeHtml(sv.note)}</p>` : ""}`;
+      ${sv.note && rows.length && (!hasNumbers || sv.isIllustrative) ? `<p class="survey-footnote">${escapeHtml(sv.note)}</p>` : ""}`;
   }
 
   /* -------- 8. Proofs & Timeline -------- */
