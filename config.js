@@ -16,7 +16,6 @@ window.SITE_CONFIG = {
     stampText: "Dự án lần IX · 2026–2027",
     school: "Trường THCS Vạn Phú – Phân hiệu Vạn Thọ",
     locality: "Xã Vạn Phú, tỉnh Thái Nguyên",
-    advisor: "Đang cập nhật",
     address: "Xã Vạn Phú, tỉnh Thái Nguyên",
   },
 
