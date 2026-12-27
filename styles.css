@@ -1242,6 +1242,18 @@ p {
   margin-top: 1.25rem;
 }
 
+.buy-subtotal {
+  margin-top: .75rem;
+  font-size: .95rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.buy-subtotal strong {
+  color: var(--que-dam);
+  font-size: 1.05rem;
+}
+
 .stepper {
   display: inline-flex;
   align-items: center;
@@ -2090,6 +2102,38 @@ p {
 
 .cart-line small {
   color: var(--dat);
+}
+
+.cart-line .cart-sub {
+  display: inline;
+  color: var(--que-dam);
+  font-weight: 700;
+}
+
+.form-total-bar {
+  margin: .9rem 0 .25rem;
+  padding: .85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--nhat);
+  border: 1px solid rgba(216, 182, 106, .55);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  color: var(--reu);
+  font-size: .96rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.form-total-bar strong#orderFormTotal {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--que-dam);
+}
+
+html[data-theme="dark"] .form-total-bar {
+  background: rgba(255, 253, 246, .06);
+  border-color: rgba(223, 191, 117, .35);
 }
 
 .cart-add-row {

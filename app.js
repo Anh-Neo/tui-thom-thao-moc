@@ -174,7 +174,10 @@
 
     if (quickSelect) {
       quickSelect.innerHTML = products
-        .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`)
+        .map((p) => {
+          const priceLabel = p.price > 0 ? `${formatVnd(p.price)}/${p.unit || "túi"}` : "Báo giá qua Zalo";
+          return `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} — ${escapeHtml(priceLabel)}</option>`;
+        })
         .join("");
     }
 
@@ -206,9 +209,10 @@
 
     const priceEl = $("#skuPrice");
     if (p.price > 0) {
-      priceEl.innerHTML = `${formatVnd(p.price)} / ${escapeHtml(p.unit || "túi")}${p.isEstimatedPrice ? " <small>(Giá dự kiến)</small>" : ""}`;
+      priceEl.innerHTML = `<span class="num">${formatVnd(p.price)}</span> / ${escapeHtml(p.unit || "túi")}${p.isEstimatedPrice ? " <small>(Giá dự kiến)</small>" : ""}`;
     } else {
-      priceEl.innerHTML = `Liên hệ báo giá <small>(Cập nhật giá trong config.js)</small>`;
+      const note = p.priceNote ? escapeHtml(p.priceNote) : "Báo giá qua Zalo";
+      priceEl.innerHTML = `Liên hệ báo giá <small>(${note})</small>`;
     }
 
     const specsEl = $("#skuSpecs");
@@ -218,6 +222,36 @@
         ([k, v]) => `<div class="spec-row"><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`
       )
       .join("");
+    updateBuyLineTotal();
+  }
+
+  function updateBuyLineTotal() {
+    const el = $("#buyLineTotal");
+    const p = products[activeSkuIndex];
+    if (!el || !p) return;
+    const qty = Math.max(1, Math.min(99, parseInt($("#qtyInput")?.value || "1", 10) || 1));
+    if (p.price > 0) {
+      el.innerHTML = `Tạm tính (<span class="num">${qty}</span> ${escapeHtml(p.unit || "túi")}): <strong class="num">${formatVnd(p.price * qty)}</strong>`;
+    } else {
+      el.innerHTML = `Tạm tính (<span class="num">${qty}</span> ${escapeHtml(p.unit || "hộp")}): <strong>Báo giá qua Zalo</strong>`;
+    }
+  }
+
+  function summarizeCart(items) {
+    const totalQty = items.reduce((s, it) => s + it.qty, 0);
+    const totalAmount = items.reduce((s, it) => s + it.qty * it.price, 0);
+    const hasUnpriced = items.some((it) => it.price <= 0);
+    let label = "Chưa chọn món";
+    if (totalQty > 0) {
+      if (!hasUnpriced) {
+        label = formatVnd(totalAmount);
+      } else if (totalAmount > 0) {
+        label = `${formatVnd(totalAmount)} + báo giá mục riêng`;
+      } else {
+        label = "Báo giá qua Zalo";
+      }
+    }
+    return { totalQty, totalAmount, hasUnpriced, label };
   }
 
   function getCartItems() {
@@ -233,6 +267,7 @@
 
   function buildZaloOrderMessage(code = "") {
     const items = getCartItems();
+    const { totalQty, totalAmount, hasUnpriced, label } = summarizeCart(items);
     const name = ($("#custName")?.value || "").trim();
     const phone = ($("#custPhone")?.value || "").trim();
     const address = ($("#custAddress")?.value || "").trim();
@@ -240,10 +275,13 @@
     if (code) lines.push(`Mã đơn: ${code}`);
     if (items.length) {
       items.forEach((it) => {
-        lines.push(`- ${it.name}: ${it.qty} ${it.unit}${it.price ? ` (${formatVnd(it.price * it.qty)})` : ""}`);
+        lines.push(`- ${it.name}: ${it.qty} ${it.unit}${it.price > 0 ? ` × ${formatVnd(it.price)} = ${formatVnd(it.price * it.qty)}` : " (Báo giá theo số túi trong hộp)"}`);
       });
+      if (totalQty > 0) {
+        lines.push(`Tạm tính (${totalQty} món): ${totalAmount > 0 && !hasUnpriced ? formatVnd(totalAmount) : label}`);
+      }
     } else {
-      lines.push("- Cần tư vấn phân loại & báo giá.");
+      lines.push("- Cần tư vấn phân loại và báo giá.");
     }
     if (name) lines.push(`Người nhận: ${name}`);
     if (phone) lines.push(`SĐT: ${phone}`);
@@ -253,9 +291,7 @@
 
   function renderCart() {
     const items = getCartItems();
-    const totalQty = items.reduce((s, it) => s + it.qty, 0);
-    const hasAllPrices = items.length > 0 && items.every((it) => it.price > 0);
-    const totalAmount = items.reduce((s, it) => s + it.qty * it.price, 0);
+    const { totalQty, totalAmount, hasUnpriced, label: totalLabel } = summarizeCart(items);
 
     const badge = $("#cartBadge");
     if (badge) {
@@ -268,7 +304,7 @@
     if (miniBar && miniText) {
       if (totalQty > 0) {
         miniBar.hidden = false;
-        miniText.textContent = `Đã chọn ${totalQty} món trong đơn hàng`;
+        miniText.innerHTML = `Đã chọn <strong class="num">${totalQty}</strong> món · Tạm tính: <strong class="num">${escapeHtml(totalLabel)}</strong>`;
       } else {
         miniBar.hidden = true;
       }
@@ -280,12 +316,16 @@
         linesEl.innerHTML = `<div class="survey-empty"><p>Chưa có sản phẩm nào trong đơn. Bạn hãy chọn phân loại ở bên trên hoặc dùng ô thêm nhanh bên dưới.</p></div>`;
       } else {
         linesEl.innerHTML = items
-          .map(
-            (it) => `
+          .map((it) => {
+            const subHtml =
+              it.price > 0
+                ? `${formatVnd(it.price)} / ${escapeHtml(it.unit)} · <strong class="cart-sub num">${formatVnd(it.price * it.qty)}</strong>`
+                : `Báo giá qua Zalo / ${escapeHtml(it.unit)}`;
+            return `
             <div class="cart-line">
               <div>
                 <strong>${escapeHtml(it.name)}</strong>
-                <small>${it.price > 0 ? formatVnd(it.price) + " / " + escapeHtml(it.unit) : "Liên hệ báo giá"}</small>
+                <small>${subHtml}</small>
               </div>
               <div class="stepper" style="min-height:38px">
                 <button type="button" data-cart-dec="${escapeHtml(it.id)}" aria-label="Giảm ${escapeHtml(it.name)}" style="height:36px;width:32px">−</button>
@@ -293,8 +333,8 @@
                 <button type="button" data-cart-inc="${escapeHtml(it.id)}" aria-label="Tăng ${escapeHtml(it.name)}" style="height:36px;width:32px">+</button>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" data-cart-del="${escapeHtml(it.id)}" aria-label="Xoá ${escapeHtml(it.name)}" style="min-height:38px;padding:.35rem .65rem">Xoá</button>
-            </div>`
-          )
+            </div>`;
+          })
           .join("");
 
         $$("[data-cart-dec]", linesEl).forEach((b) => {
@@ -324,9 +364,19 @@
 
     const sq = $("#summaryQty");
     const st = $("#summaryTotal");
+    const fq = $("#orderFormQty");
+    const ft = $("#orderFormTotal");
     if (sq) sq.textContent = String(totalQty);
-    if (st) {
-      st.textContent = hasAllPrices ? formatVnd(totalAmount) : totalQty > 0 ? "Báo giá qua Zalo" : "Chưa chọn món";
+    if (st) st.textContent = totalLabel;
+    if (fq) fq.textContent = String(totalQty);
+    if (ft) ft.textContent = totalLabel;
+    // Keep Zalo link tooltip helpful when subtotal changes
+    const zaloBtn = $("#orderZaloDirect");
+    if (zaloBtn) {
+      zaloBtn.setAttribute(
+        "title",
+        totalQty > 0 ? `Gửi đơn ${totalQty} món (${totalLabel})` : "Nhắn Zalo đặt hàng"
+      );
     }
   }
 
@@ -346,9 +396,16 @@
   const qtyInput = $("#qtyInput");
   $("#qtyMinus")?.addEventListener("click", () => {
     qtyInput.value = String(Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1));
+    updateBuyLineTotal();
   });
   $("#qtyPlus")?.addEventListener("click", () => {
     qtyInput.value = String(Math.min(99, (parseInt(qtyInput.value, 10) || 1) + 1));
+    updateBuyLineTotal();
+  });
+  qtyInput?.addEventListener("input", updateBuyLineTotal);
+  qtyInput?.addEventListener("change", () => {
+    qtyInput.value = String(Math.max(1, Math.min(99, parseInt(qtyInput.value, 10) || 1)));
+    updateBuyLineTotal();
   });
   $("#addToCartBtn")?.addEventListener("click", () => addCurrentSkuToCart(false));
   $("#buyNowBtn")?.addEventListener("click", () => addCurrentSkuToCart(true));
@@ -696,7 +753,8 @@
       return;
     }
 
-    const total = items.reduce((s, it) => s + it.qty * it.price, 0);
+    const { totalQty, totalAmount, label: totalLabel } = summarizeCart(items);
+    const total = totalAmount;
 
     if (!apiUrl) {
       const msgText = buildZaloOrderMessage();
@@ -704,7 +762,7 @@
       setMsg(
         orderMsg,
         "info",
-        `Hệ thống lưu Google Sheets chưa được gắn URL trong <code>config.js</code> (xem <code>gas/SETUP_GOOGLE_SHEETS.md</code>). Nội dung đơn đã được sao chép — bạn bấm <strong>Gửi nhanh qua Zalo</strong> để chốt đơn ngay với số <strong>${escapeHtml(CFG.contact?.phoneDisplay || "0346 761 380")}</strong>.`
+        `Đã sao chép nội dung đơn (${escapeHtml(String(totalQty))} món · tạm tính <strong class="num">${escapeHtml(totalLabel)}</strong>). Bấm <strong>Gửi nhanh qua Zalo</strong> để chốt đơn ngay với số <strong>${escapeHtml(CFG.contact?.phoneDisplay || "0346 761 380")}</strong>.`
       );
       return;
     }

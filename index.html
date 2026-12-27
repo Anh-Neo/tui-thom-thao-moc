@@ -281,7 +281,7 @@
                 <span class="badge-soft" id="skuBadge">Phổ biến</span>
               </div>
               <p id="skuDesc" class="lead"></p>
-              <div class="price-line" id="skuPrice">Liên hệ báo giá</div>
+              <div class="price-line" id="skuPrice">20.000đ / túi</div>
               <dl class="spec-list" id="skuSpecs"></dl>
 
               <div class="buy-controls">
@@ -293,6 +293,7 @@
                 <button type="button" class="btn btn-primary" id="addToCartBtn">Thêm vào giỏ</button>
                 <button type="button" class="btn btn-ghost" id="buyNowBtn">Đặt ngay</button>
               </div>
+              <div class="buy-subtotal" id="buyLineTotal">Tạm tính (1 túi): <strong class="num">20.000đ</strong></div>
 
               <div class="mini-cart-bar" id="miniCartBar" hidden>
                 <span id="miniCartText"></span>
@@ -568,6 +569,11 @@
                 </div>
               </div>
 
+              <div class="form-total-bar" aria-live="polite">
+                <span>Tổng tạm tính (<strong id="orderFormQty" class="num">1</strong> món)</span>
+                <strong id="orderFormTotal" class="num">20.000đ</strong>
+              </div>
+
               <div class="hero-ctas" style="margin:.75rem 0 0">
                 <button type="submit" class="btn btn-primary" id="submitOrderBtn">Gửi đơn hàng</button>
                 <a class="btn btn-gold" id="orderZaloDirect" href="https://zalo.me/0346761380" target="_blank" rel="noopener">Gửi nhanh qua Zalo</a>
@@ -581,8 +587,8 @@
             <h3 data-bind="brand.name">Túi Thơm Thảo Mộc</h3>
             <p data-bind="brand.slogan">Mang hương thơm lan toả cộng đồng</p>
             <div class="seller-total">
-              <span>Tạm tính (<span id="summaryQty" class="num">0</span> món)</span>
-              <strong id="summaryTotal">Liên hệ báo giá</strong>
+              <span>Tạm tính (<span id="summaryQty" class="num">1</span> món)</span>
+              <strong id="summaryTotal" class="num">20.000đ</strong>
             </div>
             <p style="margin-bottom:.35rem">Hotline và Zalo: <strong data-bind="contact.phoneDisplay" style="color:inherit">0346 761 380</strong></p>
             <p style="margin-bottom:.35rem">Email: <strong data-bind="contact.email" style="color:inherit;word-break:break-all">phanvietk42cttt@gmail.com</strong></p>
