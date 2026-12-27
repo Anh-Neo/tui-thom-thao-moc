@@ -16,10 +16,34 @@
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
-      try {
-        var t = localStorage.getItem("tth-theme");
-        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-      } catch (_) {}
+      function getSlot(now) {
+        var d = new Date(now ? now.getTime() : Date.now());
+        var h = d.getHours();
+        var isDay = h >= 6 && h < 18;
+        if (h < 6) d.setDate(d.getDate() - 1);
+        var key = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate() + (isDay ? "-day" : "-night");
+        return { key: key, theme: isDay ? "light" : "dark" };
+      }
+      function resolve() {
+        var s = getSlot();
+        try {
+          var saved = localStorage.getItem("tth-theme-slot");
+          if (saved && saved.indexOf(s.key + ":") === 0) {
+            var v = saved.slice(s.key.length + 1);
+            if (v === "dark" || v === "light") return v;
+          }
+        } catch (_) {}
+        return s.theme;
+      }
+      function save(theme) {
+        var s = getSlot();
+        try {
+          localStorage.removeItem("tth-theme");
+          localStorage.setItem("tth-theme-slot", s.key + ":" + theme);
+        } catch (_) {}
+      }
+      document.documentElement.setAttribute("data-theme", resolve());
+      window.__tthTheme = { getSlot: getSlot, resolve: resolve, save: save };
     })();
   </script>
 </head>
@@ -50,7 +74,7 @@
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang chế độ tối" aria-pressed="false" title="Chế độ sáng / tối">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang chế độ tối" aria-pressed="false" title="Tự động theo giờ (6h–18h sáng · 18h–6h tối) — bấm để đổi thủ công">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
           </svg>

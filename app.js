@@ -56,6 +56,7 @@
 
   /* -------- 2. Theme toggle, Mobile menu & Quick Contact FAB -------- */
   const themeToggle = $("#themeToggle");
+  const themeApi = window.__tthTheme;
   function syncThemeBtn(mode) {
     if (!themeToggle) return;
     const isDark = mode === "dark";
@@ -65,17 +66,27 @@
       isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"
     );
   }
-  const initialTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", initialTheme);
-  syncThemeBtn(initialTheme);
+  function applyScheduledTheme() {
+    const mode = themeApi ? themeApi.resolve() : (new Date().getHours() >= 6 && new Date().getHours() < 18 ? "light" : "dark");
+    if (document.documentElement.getAttribute("data-theme") !== mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+    }
+    syncThemeBtn(mode);
+  }
+  applyScheduledTheme();
 
   themeToggle?.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("tth-theme", next);
-    } catch (_) {}
+    if (themeApi) {
+      themeApi.save(next);
+    }
     syncThemeBtn(next);
+  });
+
+  setInterval(applyScheduledTheme, 60000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) applyScheduledTheme();
   });
 
   const burgerBtn = $("#burgerBtn");
