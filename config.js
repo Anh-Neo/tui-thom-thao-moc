@@ -193,15 +193,30 @@ window.SITE_CONFIG = {
   ],
 
   /*
-   * Khảo sát dự án. Khi có số liệu thật, sửa hasData: true và điền sampleSize + rows.
-   * Ví dụ row: { label: "Hài lòng với mùi hương tự nhiên", percent: 92, count: 37 }
+   * Khảo sát dự án. Đã thiết kế sẵn khung bảng & biểu đồ theo web mẫu.
+   * Khi có % chi tiết từ Phụ lục 1, chỉ cần điền percent & count thật cho từng dòng và đổi hasData: true.
    */
   survey: {
     hasData: false,
-    title: "Kết quả khảo sát người dùng",
-    sampleSize: 0,
-    note: "Nhóm đang tổng hợp số liệu khảo sát thực tế từ giáo viên, phụ huynh và học sinh. Biểu đồ sẽ tự động hiển thị ngay khi bạn cập nhật survey.hasData = true trong config.js.",
-    rows: [],
+    title: "Khảo sát nhu cầu và đánh giá sản phẩm",
+    sampleSize: 200,
+    audience: "Học sinh và phụ huynh",
+    tableLabel: "Bảng 4.1 · Khung tiêu chí tổng hợp từ khảo sát thực tế",
+    note: "Nhóm đã triển khai khảo sát 200 học sinh và phụ huynh (Phụ lục 1). Số liệu phần trăm và số phiếu chi tiết từng tiêu chí đang được hoàn thiện tổng hợp trước khi công bố chính thức.",
+    insightTitle: "Nhận định trọng tâm",
+    insight: "Kết quả khảo sát 200 học sinh và phụ huynh tại Trường THCS Vạn Phú – Phân hiệu Vạn Thọ tập trung đánh giá 5 yếu tố: mùi hương thảo mộc, khả năng hút ẩm – khử mùi, tính trực quan của thẻ báo ẩm, bao bì tái sử dụng và mức giá 20.000đ/túi. Khi số liệu Phụ lục 1 được nhập chính thức, biểu đồ thanh sẽ tự động hiển thị tỷ lệ thực tế.",
+    kpis: [
+      { value: "200", label: "Người tham gia khảo sát (học sinh và phụ huynh)" },
+      { value: "5", label: "Tiêu chí đánh giá sản phẩm cốt lõi" },
+      { value: "20.000đ", label: "Mức giá niêm yết mỗi túi thảo mộc" },
+    ],
+    rows: [
+      { label: "Ưa chuộng hương thơm thảo mộc dịu nhẹ (trà xanh, sả, quế, hồi)", percent: null, count: null },
+      { label: "Đánh giá tốt khả năng hút ẩm và khử mùi ở không gian nhỏ", percent: null, count: null },
+      { label: "Thấy tiện lợi với thẻ chỉ thị độ ẩm giúp biết lúc cần phơi sấy", percent: null, count: null },
+      { label: "Cho rằng mức giá 20.000đ / túi là hợp lý, dễ tiếp cận", percent: null, count: null },
+      { label: "Sẵn sàng giới thiệu sản phẩm cho bạn bè và gia đình", percent: null, count: null },
+    ],
   },
 
   /*

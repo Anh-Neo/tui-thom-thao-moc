@@ -537,39 +537,80 @@
   const surveyBox = $("#surveyBox");
   if (surveyBox && CFG.survey) {
     const sv = CFG.survey;
-    if (sv.hasData && Array.isArray(sv.rows) && sv.rows.length) {
-      surveyBox.innerHTML = `
-        <div class="survey-head">
-          <h3>${escapeHtml(sv.title)}</h3>
-          <span class="badge-soft num">Mẫu khảo sát: N = ${escapeHtml(sv.sampleSize)}</span>
-        </div>
-        <table class="survey-table">
-          <thead>
-            <tr><th>Nội dung đánh giá</th><th>Tỉ lệ</th><th style="width:36%">Biểu đồ</th></tr>
-          </thead>
-          <tbody>
-            ${sv.rows
+    const kpisHtml =
+      Array.isArray(sv.kpis) && sv.kpis.length
+        ? `<div class="survey-kpis">
+            ${sv.kpis
               .map(
-                (r) => `
-              <tr>
-                <td>${escapeHtml(r.label)}</td>
-                <td class="num"><strong>${escapeHtml(r.percent)}%</strong>${r.count ? ` (${escapeHtml(r.count)}/${escapeHtml(sv.sampleSize)})` : ""}</td>
-                <td><div class="meter" role="progressbar" aria-valuenow="${escapeHtml(r.percent)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${Number(r.percent) || 0}%"></span></div></td>
-              </tr>`
+                (k) => `
+              <div class="survey-kpi">
+                <strong class="num">${escapeHtml(k.value)}</strong>
+                <span>${escapeHtml(k.label)}</span>
+              </div>`
               )
               .join("")}
-          </tbody>
-        </table>`;
-    } else {
-      surveyBox.innerHTML = `
-        <div class="survey-head">
-          <h3>${escapeHtml(sv.title || "Kết quả khảo sát người dùng")}</h3>
-          <span class="badge-soft">Đang cập nhật</span>
+          </div>`
+        : "";
+
+    const rows = Array.isArray(sv.rows) ? sv.rows : [];
+    const hasNumbers = Boolean(sv.hasData && rows.some((r) => typeof r.percent === "number"));
+    const sampleText = sv.sampleSize
+      ? `N = ${escapeHtml(sv.sampleSize)}${sv.audience ? ` · ${escapeHtml(sv.audience)}` : ""}`
+      : "Đang cập nhật";
+
+    const rowsHtml = rows
+      .map((r) => {
+        const hasVal = sv.hasData && typeof r.percent === "number" && r.percent >= 0;
+        const pct = hasVal ? Math.max(0, Math.min(100, Number(r.percent))) : 0;
+        const statText = hasVal
+          ? `<strong>${pct}%</strong>${r.count != null && sv.sampleSize ? ` <span>(${escapeHtml(r.count)}/${escapeHtml(sv.sampleSize)})</span>` : ""}`
+          : `<span class="survey-pending">Đang tổng hợp</span>`;
+        const meterHtml = hasVal
+          ? `<div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>`
+          : `<div class="meter is-pending" aria-label="Đang tổng hợp số liệu"><span></span></div>`;
+        return `
+          <tr>
+            <td>${escapeHtml(r.label)}</td>
+            <td class="num survey-stat">${statText}</td>
+            <td>${meterHtml}</td>
+          </tr>`;
+      })
+      .join("");
+
+    const insightHtml = sv.insight
+      ? `<div class="survey-insight">
+          <strong>${escapeHtml(sv.insightTitle || "Nhận định trọng tâm")}</strong>
+          <p>${escapeHtml(sv.insight)}</p>
+        </div>`
+      : "";
+
+    surveyBox.innerHTML = `
+      <div class="survey-head">
+        <div>
+          <h3>${escapeHtml(sv.title || "Khảo sát nhu cầu và đánh giá sản phẩm")}</h3>
+          ${sv.tableLabel ? `<p class="survey-sub">${escapeHtml(sv.tableLabel)}</p>` : ""}
         </div>
-        <div class="survey-empty">
-          <p>${escapeHtml(sv.note || "Chưa có số liệu khảo sát chính thức.")}</p>
-        </div>`;
-    }
+        <span class="badge-soft num">${sampleText}</span>
+      </div>
+      ${kpisHtml}
+      ${
+        rows.length
+          ? `<div class="survey-table-wrap">
+              <table class="survey-table">
+                <thead>
+                  <tr>
+                    <th>Nội dung đánh giá</th>
+                    <th>${hasNumbers ? "Tỉ lệ" : "Trạng thái"}</th>
+                    <th style="width:32%">Biểu đồ</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>`
+          : `<div class="survey-empty"><p>${escapeHtml(sv.note || "Đang cập nhật số liệu khảo sát chính thức.")}</p></div>`
+      }
+      ${insightHtml}
+      ${sv.note && rows.length && !hasNumbers ? `<p class="survey-footnote">${escapeHtml(sv.note)}</p>` : ""}`;
   }
 
   /* -------- 8. Proofs & Timeline -------- */
